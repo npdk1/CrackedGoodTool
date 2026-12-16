@@ -8,7 +8,7 @@ Bộ sưu tập công cụ tôi đã dùng AI để crack, deobfuscate và open 
 
 | Tool | Chức năng | Tài liệu | Mã nguồn | Showcase |
 | :--- | :--- | :--- | :--- | :--- |
-| **PhaStudocu** | Tải tài liệu Studocu / Scribd / SlideShare & xuất PDF sạch | [EN](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README.md) · [VI](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README_VN.md) | [Manifest](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/BanhMiCamPha_Unzip/manifest.json) · [ZIP](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/BanhMiCamPha.zip) | [@ngocchien5170](https://www.tiktok.com/@ngocchien5170) |
+| **BanhMiCamPha Studocu Scribd SlideShare Downloader** | Tải tài liệu Studocu / Scribd / SlideShare & xuất PDF sạch | [EN](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README.md) · [VI](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README_VN.md) | [Manifest](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/BanhMiCamPha_Unzip/manifest.json) · [ZIP](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/BanhMiCamPha.zip) | [@ngocchien5170](https://www.tiktok.com/@ngocchien5170) |
 | **GOGi bot V1** | Trợ lý giải bài tập & đề thi bằng AI với Gemini API key của bạn | [EN](extension/GOGI_AzotaBot_Solver/README.md) · [VI](extension/GOGI_AzotaBot_Solver/README_VN.md) | [Manifest](extension/GOGI_AzotaBot_Solver/GOGIAzotaSolver_Unzip/manifest.json) · [ZIP](extension/GOGI_AzotaBot_Solver/GOGIAzotaSolver.zip) | [@nomeme921](https://www.tiktok.com/@nomeme921) |
 
 ## Giấy phép
