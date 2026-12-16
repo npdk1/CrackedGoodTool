@@ -13,6 +13,8 @@ Bộ sưu tập công cụ tôi đã dùng AI để crack, deobfuscate và open 
 
 **Azota Solver** không giới hạn domain cố định ngoài bộ selector dành riêng cho Azota: tool quét được mọi trang bài tập/đề thi có DOM đọc được, và tính năng chụp câu `Alt + C` chạy trên mọi trang web thông thường.
 
+📖 Hướng dẫn cài đặt: [extension/TUTORIAL.md](extension/TUTORIAL.md)
+
 ## Giấy phép
 
 [MIT](LICENSE) © 2026 npdk1

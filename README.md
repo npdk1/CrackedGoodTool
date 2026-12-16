@@ -13,6 +13,8 @@ A collection of tools I cracked, deobfuscated, and open-sourced with the help of
 
 **Azota Solver** has no fixed domain allowlist besides Azota's dedicated selectors: it scans any quiz/exam page with a readable DOM, and `Alt + C` snipping works on any regular web page.
 
+📖 Installation guide: [extension/TUTORIAL.md](extension/TUTORIAL.md)
+
 ## License
 
 [MIT](LICENSE) © 2026 npdk1
