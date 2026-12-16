@@ -1,6 +1,6 @@
 # CrackedGoodTool
 
-Các extension Chrome đã được AI crack, deobfuscate và rebuild mã nguồn mở trung thực 100% với bản gốc — chỉ nhằm mục đích học tập và nghiên cứu.
+Bộ sưu tập công cụ tôi đã dùng AI để crack, deobfuscate và open source — rebuild trung thực 100% so với bản gốc, chỉ nhằm mục đích học tập và nghiên cứu.
 
 [English](README.md) · **Tiếng Việt**
 

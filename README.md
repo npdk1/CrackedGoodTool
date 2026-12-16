@@ -1,6 +1,6 @@
 # CrackedGoodTool
 
-AI-cracked, deobfuscated, and 100% faithfully rebuilt open-source Chrome extensions — for educational and research purposes only.
+A collection of tools I cracked, deobfuscated, and open-sourced with the help of AI — 100% faithfully rebuilt from the original builds, for educational and research purposes only.
 
 **English** · [Tiếng Việt](README_VN.md)
 
