@@ -22,6 +22,10 @@
   <a href="../../README.md">← CrackedGoodTool</a>
 </p>
 
+## Showcase
+
+Thanks to [@tr_stm3br0 on TikTok](https://www.tiktok.com/@tr_stm3br0) for the showcase.
+
 ## Overview
 
 OLM Answer Indicator is a Manifest V3 extension rebuilt from the `olm-answer-indicator-free-v2.5.19-source` package. While you are doing homework or an exam on OLM.vn, eNetStudy or QLMS (hocsinh.qlms.vn), it places a small dot or badge next to the correct answer, and it can automate picking answers through an on-page **⚡ Tự làm** button.
@@ -131,6 +135,7 @@ This rebuild is published for educational and research purposes only. I used it 
 ## Credits
 
 - Rebuilt, deobfuscated and cracked by [npdk1](https://github.com/npdk1). Discord: `@npdk1`
+- Showcase: [@tr_stm3br0 on TikTok](https://www.tiktok.com/@tr_stm3br0)
 - Original extension: OLM Answer Indicator belongs to its original author. This repository keeps the rebuild for study and research.
 
 ## License

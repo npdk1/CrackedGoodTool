@@ -22,6 +22,10 @@
   <a href="../../README_VN.md">← CrackedGoodTool</a>
 </p>
 
+## Showcase
+
+Cảm ơn [@tr_stm3br0 trên TikTok](https://www.tiktok.com/@tr_stm3br0) đã showcase tool này.
+
 ## Tổng quan
 
 OLM Answer Indicator là extension Manifest V3 được rebuild từ gói `olm-answer-indicator-free-v2.5.19-source`. Khi bạn làm bài tập hoặc bài thi trên OLM.vn, eNetStudy hoặc QLMS (hocsinh.qlms.vn), tool đặt một chấm nhỏ hoặc badge cạnh đáp án đúng, và có thể tự động chọn đáp án qua nút **⚡ Tự làm** ngay trên trang.
@@ -131,6 +135,7 @@ Bản rebuild này được công bố chỉ nhằm mục đích học tập và
 ## Ghi công
 
 - Rebuild, deobfuscate và crack: [npdk1](https://github.com/npdk1). Discord: `@npdk1`
+- Showcase: [@tr_stm3br0 trên TikTok](https://www.tiktok.com/@tr_stm3br0)
 - Extension gốc: OLM Answer Indicator thuộc về tác giả gốc. Repo này giữ bản rebuild để học tập và nghiên cứu.
 
 ## Giấy phép
