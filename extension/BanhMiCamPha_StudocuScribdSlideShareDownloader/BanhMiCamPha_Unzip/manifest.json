@@ -1,0 +1,87 @@
+{
+    "update_url": "https://clients2.google.com/service/update2/crx",
+
+    "manifest_version": 3,
+    "name": "__MSG_extName__",
+    "version": "2.0.0",
+    "default_locale": "vi",
+    "description": "__MSG_extDescription__",
+    "permissions": ["tabs", "cookies", "scripting", "activeTab", "storage", "clipboardWrite"],
+    "host_permissions": [
+        "*://*.studocu.com/*",
+        "*://*.studocu.vn/*",
+        "*://*.studocu.id/*",
+        "*://*.studeersnel.nl/*",
+        "https://doc-assets.studocu.com/*",
+        "*://*.scribd.com/*",
+        "*://*.slideshare.net/*",
+        "*://chatgpt.com/*",
+        "*://*.openai.com/*",
+        "*://gemini.google.com/*"
+    ],
+    "icons": {
+        "16": "icon16.png",
+        "32": "icon32.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "__MSG_extName__",
+        "default_icon": {
+            "16": "icon16.png",
+            "32": "icon32.png",
+            "48": "icon48.png",
+            "128": "icon128.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.studocu.com/*",
+                "*://*.studocu.vn/*",
+                "*://*.studocu.id/*",
+                "*://*.studeersnel.nl/*",
+                "*://*.scribd.com/*",
+                "*://*.slideshare.net/*"
+            ],
+            "js": ["content.js"],
+            "run_at": "document_end"
+        },
+        {
+            "matches": ["*://gemini.google.com/*"],
+            "js": ["gemini_bridge.js"],
+            "run_at": "document_idle"
+        },
+        {
+            "matches": ["*://chatgpt.com/*", "*://*.openai.com/*"],
+            "js": ["chatgpt_bridge.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "viewer_styles.css",
+                "inject_studocu_pdf.js",
+                "inject_scribd_pdf.js",
+                "inject_slideshare_pdf.js",
+                "icon48.png",
+                "logo_brand.png",
+                "logo_locket.png",
+                "qr_locket_ig.png"
+            ],
+            "matches": [
+                "*://*.studocu.com/*",
+                "*://*.studocu.vn/*",
+                "*://*.studocu.id/*",
+                "*://*.studeersnel.nl/*",
+                "*://*.scribd.com/*",
+                "*://*.slideshare.net/*"
+            ]
+        }
+    ]
+}

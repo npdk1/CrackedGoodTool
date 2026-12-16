@@ -1,0 +1,27 @@
+GOGi bot V1 — BAN DA GO BO KIEM TRA BAN QUYEN
+=============================================
+
+1. CAI DAT
+   - Mo chrome://extensions  → bat "Developer mode" (Che do nha phat trien)
+   - Bam "Load unpacked" (Tai tieu ich da giai nen) → chon thu muc chua manifest.json
+
+2. SU DUNG
+   - Khong can ma ban quyen (License Key), khong can dang nhap gogi-bot.com.
+   - Extension goi thang Gemini API. Khong kem san API key mac dinh.
+   - Ban can tu tao API key mien phi tai https://aistudio.google.com/apikey,
+     dan vao o "API Key" trong popup va bam Luu truoc khi su dung.
+
+3. PHIM TAT
+   - Alt + S : giai toan bo de
+   - Alt + C : khoanh vung chup 1 cau hoi
+   - Alt + H : bat/tat khung dap an (HUD)
+   - Esc     : dong HUD / huy chup
+
+4. NEU BAO LOI MANG
+   - Kiem tra generativelanguage.googleapis.com co bi chan khong (thu doi DNS/ VPN).
+   - Key het quota hoac khong hop le -> nhap lai API key rieng cua ban.
+
+5. GO BO NHUNG GI
+   - Toan bo phan kiem tra license phia client va cac loi goi /api/verify-key,
+     /api/solve toi gogi-bot.com da bi xoa khoi background.js + popup.
+   - Quyen "identity"/"identity.email" da duoc go khoi manifest.

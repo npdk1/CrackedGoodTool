@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOGi bot V1</title>
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      --bg: #0B0D10;
+      --surface: #14171D;
+      --surface-subtle: rgba(255, 255, 255, 0.03);
+      --surface-hover: #1B1F27;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #F3F4F6;
+      --muted: #8B949E;
+      --accent: #F3F4F6;
+      --accent-fg: #0B0D10;
+      --accent-hover: #FFFFFF;
+      --tech: #3B82F6;
+      --tech-soft: rgba(59, 130, 246, 0.14);
+      --success: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.12);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.10);
+      --danger-border: rgba(239, 68, 68, 0.28);
+      --switch-off: #272B34;
+      --switch-off-border: rgba(255, 255, 255, 0.12);
+      --kbd-bg: rgba(255, 255, 255, 0.06);
+      --kbd-border: rgba(255, 255, 255, 0.10);
+      --matte-black-swatch-border: rgba(255, 255, 255, 0.24);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #FFFFFF;
+      --surface: #F5F6F8;
+      --surface-subtle: #FAFAFB;
+      --surface-hover: #ECEEF2;
+      --border: #E2E5EB;
+      --border-strong: #CBD5E1;
+      --text: #0F1115;
+      --muted: #64748B;
+      --accent: #111827;
+      --accent-fg: #FFFFFF;
+      --accent-hover: #1F2937;
+      --tech: #2563EB;
+      --tech-soft: rgba(37, 99, 235, 0.10);
+      --success: #16A34A;
+      --success-soft: rgba(22, 163, 74, 0.10);
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.06);
+      --danger-border: rgba(220, 38, 38, 0.28);
+      --switch-off: #D1D5DB;
+      --switch-off-border: #CBD5E1;
+      --kbd-bg: #FFFFFF;
+      --kbd-border: #E2E5EB;
+      --matte-black-swatch-border: rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 360px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 12px 14px 12px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-cracked {
+      font-weight: 400;
+      font-size: 10px;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+      opacity: 0.7;
+      white-space: nowrap;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .badge-user {
+      font-size: 10.5px;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      max-width: 148px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    /* Segmented 2-Tab Control */
+    .segmented-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+
+    .popup-tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .popup-tab-btn:hover {
+      color: var(--text);
+    }
+
+    .popup-tab-btn.active {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-panel {
+      display: block;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    /* Primary & Secondary Action Buttons */
+    .btn-main-solve {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 12.5px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn-main-solve:hover {
+      background: var(--accent-hover);
+      opacity: 0.94;
+    }
+
+    .btn-main-solve:active {
+      transform: scale(0.99);
+    }
+
+    .btn-label-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kbd-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(127, 127, 127, 0.18);
+      color: inherit;
+      border: 1px solid rgba(127, 127, 127, 0.25);
+    }
+
+    .sub-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+
+    .btn-secondary {
+      padding: 7px 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Form Fields */
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .card-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hint-tech {
+      color: var(--tech);
+      font-weight: 500;
+    }
+
+    .link-subtle {
+      color: var(--tech);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+
+    .link-subtle:hover {
+      text-decoration: underline;
+    }
+
+    .input-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .password-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field > select {
+      background: var(--surface);
+    }
+
+    .password-input-wrap input {
+      padding-right: 30px;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: var(--tech);
+      box-shadow: 0 0 0 2px var(--tech-soft);
+    }
+
+    .btn-toggle-visibility {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-toggle-visibility:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-action {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 0 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--surface-hover);
+      border-color: var(--tech);
+    }
+
+    /* Toggle Card */
+    .toggle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .toggle-card-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .toggle-esp-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .toggle-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .toggle-icon {
+      color: var(--muted);
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+
+    .toggle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .toggle-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Thin Linear/iOS Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 32px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--switch-off);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+      border-radius: 999px;
+      border: 1px solid var(--switch-off-border);
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 12px;
+      width: 12px;
+      left: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #FFFFFF;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--success);
+      border-color: var(--success);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translate(14px, -50%);
+    }
+
+    /* Marker Dot Color Picker Subrow */
+    .marker-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 22px;
+      transition: opacity 0.16s ease;
+    }
+
+    .marker-color-row.dimmed {
+      opacity: 0.4;
+    }
+
+    .marker-color-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .marker-color-options {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .dot-color-btn {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dot-color-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .dot-color-btn[data-color="default"] {
+      background: #22c55e;
+      border: 0.5px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .dot-color-btn[data-color="gray-white"] {
+      background: rgba(212, 212, 218, 0.85);
+      border: 0.5px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .dot-color-btn[data-color="matte-black"] {
+      background: rgba(28, 28, 30, 0.85);
+      border: 0.5px solid var(--matte-black-swatch-border);
+    }
+
+    .dot-color-btn.active {
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--tech);
+    }
+
+    /* Hotkey Card */
+    .hotkey-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hotkey-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    /* Clear Cache Button */
+    .btn-clear-cache {
+      width: 100%;
+      margin-top: 2px;
+      padding: 8px 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-clear-cache:hover {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--danger);
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+      min-height: 15px;
+      color: var(--success);
+    }
+
+    .status-msg.error {
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Cố Định -->
+  <div class="header">
+    <div class="brand">
+      <img src="icons/icon32.png" alt="GOGi" />
+      <div class="brand-text">
+        <span class="brand-title">GOGi bot V1</span>
+        <span class="brand-cracked">Cracked by @npdk1</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="badge-user" id="userEmailBadge">Đang kết nối...</span>
+      <button type="button" class="btn-icon" id="themeToggleBtn" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối"></button>
+    </div>
+  </div>
+
+  <!-- Thanh Chuyển Ngăn Segmented Control -->
+  <div class="segmented-tabs" role="tablist">
+    <button type="button" class="popup-tab-btn active" data-tab="control" role="tab" aria-selected="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>
+      </svg>
+      <span>Điều khiển</span>
+    </button>
+    <button type="button" class="popup-tab-btn" data-tab="config" role="tab" aria-selected="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>
+      </svg>
+      <span>Cấu hình & API</span>
+    </button>
+  </div>
+
+  <!-- NGĂN 1: ĐIỀU KHIỂN -->
+  <div class="tab-panel" id="tabPanelControl">
+    <button type="button" class="btn-main-solve" id="fullSolveBtn" title="Phím tắt: Alt + S">
+      <span class="btn-label-group">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+        </svg>
+        <span>Tra Nhanh Cả Bài</span>
+      </span>
+      <kbd class="kbd-inline">Alt + S</kbd>
+    </button>
+
+    <div class="sub-actions-row">
+      <button type="button" class="btn-secondary" id="snipAreaBtn" title="Phím tắt: Alt + C">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+        </svg>
+        <span>Chụp 1 Câu</span>
+      </button>
+      <button type="button" class="btn-secondary" id="toggleHudBtn" title="Phím tắt: Alt + H">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>
+        </svg>
+        <span>Bảng Đáp Án</span>
+      </button>
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="accuracyMode">Chế độ tra bài</label>
+        <span class="hint hint-tech">Đọc code F12 trực tiếp</span>
+      </div>
+      <select id="accuracyMode">
+        <option value="fast">Nhanh (Khuyên dùng)</option>
+        <option value="deep">Chuyên sâu (Kỹ hơn)</option>
+      </select>
+    </div>
+
+    <div class="toggle-card">
+      <div class="toggle-card-title">Tùy chọn hiển thị</div>
+
+      <div class="toggle-esp-group">
+        <label class="toggle-row" for="toggleEsp">
+          <div class="toggle-left">
+            <span class="toggle-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </span>
+            <div class="toggle-info">
+              <span class="toggle-title">Đánh dấu đáp án</span>
+              <span class="toggle-sub">Chấm nhỏ bên trái đáp án đúng</span>
+            </div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggleEsp" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="marker-color-row" id="markerColorRow">
+          <span class="marker-color-label">Màu chấm</span>
+          <div class="marker-color-options" role="radiogroup" aria-label="Màu chấm đánh dấu">
+            <button type="button" class="dot-color-btn active" data-color="default" title="Xanh mặc định" aria-label="Xanh mặc định"></button>
+            <button type="button" class="dot-color-btn" data-color="gray-white" title="Trắng xám" aria-label="Trắng xám"></button>
+            <button type="button" class="dot-color-btn" data-color="matte-black" title="Đen nhám" aria-label="Đen nhám"></button>
+          </div>
+        </div>
+      </div>
+
+      <label class="toggle-row" for="toggleHudMode">
+        <div class="toggle-left">
+          <span class="toggle-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/>
+            </svg>
+          </span>
+          <div class="toggle-info">
+            <span class="toggle-title">Khung đáp án (HUD)</span>
+            <span class="toggle-sub">Hiện bảng đáp án khi tra bài</span>
+          </div>
+        </div>
+        <span class="switch">
+          <input type="checkbox" id="toggleHudMode" checked />
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row" for="toggleStatusBanner">
+        <div class="toggle-left">
+          <span class="toggle-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
+            </svg>
+          </span>
+          <div class="toggle-info">
+            <span class="toggle-title">Tín hiệu đang tra bài</span>
+            <span class="toggle-sub">Chạy chữ tiến trình đang tra</span>
+          </div>
+        </div>
+        <span class="switch">
+          <input type="checkbox" id="toggleStatusBanner" checked />
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="hotkey-card">
+      <div class="hotkey-row"><span>Đọc code F12 & tra từng câu cả bài</span><kbd>Alt + S</kbd></div>
+      <div class="hotkey-row"><span>Khoanh vùng chụp 1 câu hỏi</span><kbd>Alt + C</kbd></div>
+      <div class="hotkey-row"><span>Bật / Tắt đánh dấu đáp án</span><kbd>Alt + E</kbd></div>
+      <div class="hotkey-row"><span>Ẩn / Hiện bảng đáp án HUD</span><kbd>Alt + H</kbd></div>
+      <div class="hotkey-row"><span>Đóng nhanh bảng HUD / Hủy chụp</span><kbd>Esc</kbd></div>
+    </div>
+  </div>
+
+  <!-- NGĂN 2: CẤU HÌNH & API -->
+  <div class="tab-panel" id="tabPanelConfig" hidden>
+    <div class="card-block">
+      <div class="label-row">
+        <label for="apiKey">API Key</label>
+        <span class="hint">
+          <a href="https://aistudio.google.com/apikey" target="_blank" class="link-subtle">
+            <span>Lấy key tại đây</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            </svg>
+          </a>
+        </span>
+      </div>
+      <div class="input-wrap">
+        <div class="password-input-wrap">
+          <input type="password" id="apiKey" placeholder="Nhập API Key..." spellcheck="false" autocomplete="off" />
+          <button type="button" class="btn-toggle-visibility" data-target="apiKey" title="Hiện / Ẩn API Key" aria-label="Hiện hoặc ẩn API Key"></button>
+        </div>
+        <button type="button" class="btn-action" id="saveKeyBtn">Lưu</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-clear-cache" id="clearCacheBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>
+      </svg>
+      <span>Xóa bộ nhớ đệm đáp án cũ (Clear Cache)</span>
+    </button>
+  </div>
+
+  <div class="status-msg" id="statusMsg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
