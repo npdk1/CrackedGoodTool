@@ -13,7 +13,7 @@ I used AI to crack, deobfuscate, and open-source these tools. Every rebuild matc
 
 Azota Solver has no fixed domain allowlist beyond its Azota selectors. It scans any quiz or exam page as long as the page has a readable DOM, and `Alt + C` snipping works on any normal web page.
 
-Installation guide: [extension/TUTORIAL.md](extension/TUTORIAL.md)
+Installation guide: [extension/README.md](extension/README.md)
 
 ## License
 
