@@ -15,6 +15,15 @@
   <code>MIT License</code>
 </p>
 
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp;
+  <a href="README_VN.md">Tiếng Việt</a>
+</p>
+
+## Educational purpose
+
+**CrackedGoodTool is published for educational and research purposes only.** The repository documents reverse engineering, deobfuscation, Chrome extension architecture, and AI-assisted source reconstruction. It is not intended for commercial use or for redistributing the original paid services. All trademarks, original code, and content belong to their respective owners.
+
 ## What is CrackedGoodTool?
 
 **CrackedGoodTool** is an open-source collection of applications and browser extensions that are normally sold as paid services or distributed through the Chrome Web Store. Each one is dumped from its original package, then processed with AI and static analysis to remove obfuscation, recover the real logic, bypass client-side license checks, and rebuild the codebase as clean, human-readable open source.
@@ -33,14 +42,22 @@ Every rebuilt app keeps the original features, processing flows, and behavior **
 
 | Application | Version | Platform | Key features | Status |
 | :--- | :---: | :--- | :--- | :--- |
-| **PhaStudocu**<br>`BanhMiCamPha_StudocuScribdSlideShareDownloader` | `2.0.0` | Chrome Extension<br>Manifest V3 | Download documents from Studocu, Scribd, and SlideShare · Export clean PDFs · Remove watermarks and ads · Automated PDF download workflow · Content bridges for Gemini and ChatGPT | Unpacked, rebuilt, and published as open source |
-| **GOGi bot V1**<br>`GOGI_AzotaBot_Solver` | `1.0.0` | Chrome Extension<br>Manifest V3 | AI-powered homework and exam solver · Solve the full exam (`Alt + S`) · Snip a single question (`Alt + C`) · Toggle HUD (`Alt + H`) · Close HUD (`Esc`) · Direct Gemini API calls with automatic model failover | License key, login, `gogi-bot.com` verification APIs, and embedded API key removed · Rebuilt as open source |
+| **[PhaStudocu](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README.md)**<br>`BanhMiCamPha_StudocuScribdSlideShareDownloader` | `2.0.0` | Chrome Extension<br>Manifest V3 | Download documents from Studocu, Scribd, and SlideShare · Export clean PDFs · Remove watermarks and ads · Automated PDF download workflow · Content bridges for Gemini and ChatGPT | Unpacked, rebuilt, and published as open source |
+| **[GOGi bot V1](extension/GOGI_AzotaBot_Solver/README.md)**<br>`GOGI_AzotaBot_Solver` | `1.0.0` | Chrome Extension<br>Manifest V3 | AI-powered homework and exam solver · Solve the full exam (`Alt + S`) · Snip a single question (`Alt + C`) · Toggle answer markers (`Alt + E`) · Toggle HUD (`Alt + H`) · Close HUD (`Esc`) · Direct Gemini API calls with automatic model failover | License key, login, `gogi-bot.com` verification APIs, and embedded API key removed · Rebuilt as open source |
+
+### Showcase
+
+| Extension | Showcase source | Rebuilt project docs |
+| :--- | :--- | :--- |
+| **GOGi bot V1** | [@nomeme921 on TikTok](https://www.tiktok.com/@nomeme921) | [English](extension/GOGI_AzotaBot_Solver/README.md) · [Tiếng Việt](extension/GOGI_AzotaBot_Solver/README_VN.md) |
+| **PhaStudocu** | [@ngocchien5170 on TikTok](https://www.tiktok.com/@ngocchien5170) | [English](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README.md) · [Tiếng Việt](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README_VN.md) |
 
 ## Repository layout
 
 ```text
 CrackedGoodTool/
 ├── README.md
+├── README_VN.md
 ├── LICENSE
 ├── assets/
 │   └── logo.png                              # Project logo (generated with Gemini image model)
@@ -48,6 +65,8 @@ CrackedGoodTool/
 │   └── generate-logo.ps1                     # Regenerates assets/logo.png through Gemini API
 └── extension/
     ├── BanhMiCamPha_StudocuScribdSlideShareDownloader/
+    │   ├── README.md                         # PhaStudocu showcase (English)
+    │   ├── README_VN.md                      # PhaStudocu showcase (Tiếng Việt)
     │   ├── BanhMiCamPha.zip                  # Original dump / package
     │   ├── BanhMiCamPha_Unzip/               # Unpacked and rebuilt source
     │   │   ├── manifest.json
@@ -62,8 +81,9 @@ CrackedGoodTool/
     │   │   ├── translations.js
     │   │   ├── viewer_styles.css
     │   │   └── _locales/
-    │   └── README.md
     └── GOGI_AzotaBot_Solver/
+        ├── README.md                         # GOGi bot V1 showcase (English)
+        ├── README_VN.md                      # GOGi bot V1 showcase (Tiếng Việt)
         ├── GOGIAzotaSolver.zip               # Original dump / package
         ├── GOGIAzotaSolver_Unzip/            # Unpacked and rebuilt source
         │   ├── manifest.json
@@ -74,7 +94,6 @@ CrackedGoodTool/
         │   ├── popup.js
         │   ├── icons/
         │   └── HUONG_DAN_SU_DUNG.txt
-        └── README.md
 ```
 
 ## How it works
@@ -151,6 +170,7 @@ extension/GOGI_AzotaBot_Solver/GOGIAzotaSolver_Unzip/
 | :---: | :--- |
 | `Alt + S` | Solve the entire exam |
 | `Alt + C` | Snip and capture a single question |
+| `Alt + E` | Toggle answer markers |
 | `Alt + H` | Toggle the answer HUD |
 | `Esc` | Close the HUD / cancel snipping |
 
@@ -199,8 +219,12 @@ Square app icon logo for "CrackedGoodTool", a developer tool for AI-powered reve
 
 | Path | Role |
 | :--- | :--- |
+| [`README.md`](README.md) | English showcase README (educational purpose) |
+| [`README_VN.md`](README_VN.md) | Vietnamese showcase README (educational purpose) |
 | [`assets/logo.png`](assets/logo.png) | Project logo shown at the top of this README |
 | [`scripts/generate-logo.ps1`](scripts/generate-logo.ps1) | Connects to Gemini API to regenerate the logo, with `agy-img` fallback |
+| [`PhaStudocu README`](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README.md) · [VN](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/README_VN.md) | PhaStudocu showcase, features, installation, and usage |
+| [`GOGi bot V1 README`](extension/GOGI_AzotaBot_Solver/README.md) · [VN](extension/GOGI_AzotaBot_Solver/README_VN.md) | GOGi bot V1 showcase, features, installation, and usage |
 | [`PhaStudocu manifest`](extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/BanhMiCamPha_Unzip/manifest.json) | PhaStudocu source, original zip, and Manifest V3 entry point |
 | [`GOGi bot V1 manifest`](extension/GOGI_AzotaBot_Solver/GOGIAzotaSolver_Unzip/manifest.json) | GOGi bot V1 source, original zip, usage guide, and Manifest V3 entry point |
 | [`LICENSE`](LICENSE) | MIT License |
