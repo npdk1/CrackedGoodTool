@@ -5,7 +5,8 @@
 <h1 align="center">PhaStudocu</h1>
 
 <p align="center">
-  <strong>Studocu, Scribd &amp; SlideShare document downloader and clean PDF exporter</strong> — unpacked from the <code>BanhMiCamPha</code> package, rebuilt as readable open source, and published for educational purposes.
+  <strong>Studocu, Scribd &amp; SlideShare document downloader and clean PDF exporter</strong><br />
+  Unpacked from the <code>BanhMiCamPha</code> package, rebuilt as readable open source, and published for educational purposes.
 </p>
 
 <p align="center">
@@ -23,24 +24,24 @@
 
 ## Showcase
 
-PhaStudocu is showcased from **[@ngocchien5170 on TikTok](https://www.tiktok.com/@ngocchien5170)**.
+Thanks to [@ngocchien5170 on TikTok](https://www.tiktok.com/@ngocchien5170) for the showcase.
 
 ## Overview
 
-**PhaStudocu** is a Manifest V3 browser extension rebuilt from the `BanhMiCamPha_StudocuScribdSlideShareDownloader` package. It downloads documents from Studocu, Scribd, and SlideShare, renders them as clean print-ready PDFs, removes watermarks, ads, and blur from document pages, and sends page or document context to Gemini or ChatGPT from the popup.
+PhaStudocu is a Manifest V3 extension rebuilt from the `BanhMiCamPha_StudocuScribdSlideShareDownloader` package. It downloads documents from Studocu, Scribd, and SlideShare and exports clean, print-ready PDFs. It also strips watermarks, ads, and blur from document pages, and lets you send page or document context to Gemini or ChatGPT from the popup.
 
-The rebuilt source lives in [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/manifest.json). The original package archive is kept at [`BanhMiCamPha.zip`](BanhMiCamPha.zip) for reference and reproducibility.
+The rebuilt source is in [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/manifest.json). I kept the original package at [`BanhMiCamPha.zip`](BanhMiCamPha.zip) for reference and reproducibility.
 
 ## Features
 
-- **Document downloader** — download documents from Studocu, Scribd, and SlideShare and export them as clean PDFs with automatic print layout.
-- **Viewer & watermark removal** — open the built-in viewer mode to view document files without watermarks, ads, premium banners, or blurred pages.
-- **Platform-specific inject scripts** — dedicated PDF and unblur scripts for Studocu, Scribd, and SlideShare.
-- **Automatic Studocu PDF workflow** — the background service worker re-injects the Studocu PDF script after a page reload, so the download flow finishes even if the popup closes.
-- **Ask AI tab** — ready-made prompts to ask about the current document or page, summarize the page, translate the page into Vietnamese, and extract key points or exam focus areas.
-- **AI content bridges** — injects a document/page context bridge into `gemini.google.com`, `chatgpt.com`, and `openai.com`.
-- **Popup tools** — Vietnamese/English language toggle, light/dark theme, pop-out window, settings, and quick links to Studocu VN, Scribd, SlideShare, and 1.1.1.1.
-- **Localized UI** — `_locales/` plus `translations.js` for a multi-language interface.
+- Download documents from Studocu, Scribd, and SlideShare as clean PDFs with an automatic print layout.
+- Open the built-in viewer to read document files without watermarks, ads, premium banners, or blurred pages.
+- Each platform has its own PDF and unblur inject scripts: Studocu, Scribd, and SlideShare.
+- After a reload, the background service worker re-injects the Studocu PDF script so the automatic PDF workflow can finish even if the popup is closed.
+- The Ask AI tab has ready-made prompts for the current document or page: ask about it, summarize it, translate it into Vietnamese, or pull out key points and exam focus areas.
+- On `gemini.google.com`, `chatgpt.com`, and `openai.com`, an injected bridge passes document or page context into the chat.
+- Popup tools include a Vietnamese/English language toggle, light/dark theme, pop-out window, settings, and quick links to Studocu VN, Scribd, SlideShare, and 1.1.1.1.
+- The interface is localized through `_locales/` and `translations.js`.
 
 ## Supported sites
 
@@ -53,9 +54,9 @@ The rebuilt source lives in [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/manifest.
 
 ## What was rebuilt
 
-- Clean Manifest V3 `2.0.0` manifest with scoped permissions: `tabs`, `cookies`, `scripting`, `activeTab`, `storage`, `clipboardWrite`, and host permissions limited to the supported document/AI sites.
-- Readable, separated modules: background service worker, content script, platform inject scripts, AI bridge scripts, popup UI, translations, and viewer styles.
-- Rebuilt source tree in `BanhMiCamPha_Unzip/`; original package archive preserved alongside it in `BanhMiCamPha.zip`.
+- I rebuilt the Manifest V3 `2.0.0` manifest with scoped permissions: `tabs`, `cookies`, `scripting`, `activeTab`, `storage`, and `clipboardWrite`. Host permissions are limited to the supported document and AI sites.
+- The source is split into readable modules: background service worker, content script, inject scripts for each platform, AI bridge scripts, popup UI, translations, and viewer styles.
+- The rebuilt source tree is in `BanhMiCamPha_Unzip/`, and the original package is preserved next to it as `BanhMiCamPha.zip`.
 
 ## Installation
 
@@ -67,11 +68,11 @@ The rebuilt source lives in [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/manifest.
 ## Usage
 
 1. Open a document page on Studocu, Scribd, or SlideShare.
-2. Open the **PhaStudocu** popup.
+2. Open the PhaStudocu popup.
 3. On the **Tải Tài Liệu** tab, click **Tải File PDF** to download or print the document as a clean PDF.
-4. Click **Xem file & Xóa Watermark** to open the viewer mode with watermarks, ads, and blur removed.
-5. Switch to the **Ask AI** tab to ask about the document/page, summarize it, translate it into Vietnamese, or extract key points.
-6. Open `gemini.google.com` or `chatgpt.com` to use the injected document/page context bridge.
+4. Click **Xem file & Xóa Watermark** to open viewer mode with watermarks, ads, and blur removed.
+5. Switch to the **Ask AI** tab to ask about the document or page, summarize it, translate it into Vietnamese, or extract key points.
+6. Open `gemini.google.com` or `chatgpt.com` to use the injected document and page context bridge.
 
 ## File map
 
@@ -105,13 +106,13 @@ The rebuilt source lives in [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/manifest.
 
 ## Educational purpose
 
-This rebuilt extension is published **for educational and research purposes only**. It is a study in reverse engineering, browser extension architecture, page-script injection, and AI-assisted source reconstruction. It is not intended for commercial use or redistribution of the original service. All trademarks and original content belong to their respective owners.
+This rebuild is published for educational and research purposes only. I used it to study reverse engineering, browser extension architecture, page-script injection, and AI-assisted source reconstruction. It is not intended for commercial use or redistribution of the original service. All trademarks and original content belong to their respective owners.
 
 ## Credits
 
-- **Rebuilt / maintained by:** [npdk1](https://github.com/npdk1) · Discord: `@npdk1`
-- **Showcase:** [@ngocchien5170 on TikTok](https://www.tiktok.com/@ngocchien5170)
-- **Original extension:** PhaStudocu / `BanhMiCamPha` belongs to its original author. This repository keeps the rebuild for study and research.
+- Rebuilt and maintained by [npdk1](https://github.com/npdk1). Discord: `@npdk1`
+- Showcase: [@ngocchien5170 on TikTok](https://www.tiktok.com/@ngocchien5170)
+- Original extension: PhaStudocu / `BanhMiCamPha` belongs to its original author. This repository keeps the rebuild for study and research.
 
 ## License
 

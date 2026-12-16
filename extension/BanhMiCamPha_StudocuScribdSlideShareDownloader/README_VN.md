@@ -5,7 +5,8 @@
 <h1 align="center">PhaStudocu</h1>
 
 <p align="center">
-  <strong>Công cụ tải tài liệu Studocu, Scribd &amp; SlideShare và xuất PDF sạch</strong> — giải nén từ gói <code>BanhMiCamPha</code>, rebuild thành mã nguồn mở dễ đọc và công bố vì mục đích học tập.
+  <strong>Công cụ tải tài liệu Studocu, Scribd &amp; SlideShare và xuất PDF sạch</strong><br />
+  Giải nén từ gói <code>BanhMiCamPha</code>, rebuild thành mã nguồn mở dễ đọc và công bố vì mục đích học tập.
 </p>
 
 <p align="center">
@@ -23,24 +24,24 @@
 
 ## Showcase
 
-PhaStudocu được showcase từ **[@ngocchien5170 trên TikTok](https://www.tiktok.com/@ngocchien5170)**.
+Cảm ơn [@ngocchien5170 trên TikTok](https://www.tiktok.com/@ngocchien5170) đã showcase tool này.
 
 ## Tổng quan
 
-**PhaStudocu** là extension trình duyệt Manifest V3 được rebuild từ gói `BanhMiCamPha_StudocuScribdSlideShareDownloader`. Extension giúp tải tài liệu từ Studocu, Scribd và SlideShare, dàn trang thành PDF sạch sẵn sàng in, xóa watermark, quảng cáo và làm mờ trên trang tài liệu, đồng thời gửi ngữ cảnh trang hoặc tài liệu sang Gemini hay ChatGPT ngay từ popup.
+PhaStudocu là extension Manifest V3 được rebuild từ gói `BanhMiCamPha_StudocuScribdSlideShareDownloader`. Tool tải tài liệu từ Studocu, Scribd và SlideShare rồi xuất thành PDF sạch, dàn sẵn để in. Tool cũng xóa watermark, quảng cáo và làm mờ trên trang tài liệu, đồng thời gửi ngữ cảnh trang hoặc tài liệu sang Gemini hay ChatGPT ngay từ popup.
 
-Mã nguồn đã rebuild nằm trong [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/manifest.json). File nén gốc được giữ tại [`BanhMiCamPha.zip`](BanhMiCamPha.zip) để tham khảo và đối chiếu.
+Mã nguồn đã rebuild nằm trong [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/manifest.json). Tôi giữ file nén gốc tại [`BanhMiCamPha.zip`](BanhMiCamPha.zip) để tham khảo và đối chiếu.
 
 ## Tính năng
 
-- **Tải tài liệu** — tải tài liệu từ Studocu, Scribd và SlideShare rồi xuất thành PDF sạch với bố cục in tự động.
-- **Trình xem & xóa watermark** — mở chế độ xem tích hợp để xem file tài liệu không còn watermark, quảng cáo, banner premium hay trang bị làm mờ.
-- **Inject script riêng cho từng nền tảng** — script PDF và unblur riêng cho Studocu, Scribd và SlideShare.
-- **Quy trình PDF tự động cho Studocu** — background service worker tự inject lại script PDF Studocu sau khi trang reload, giúp hoàn tất quy trình tải ngay cả khi popup đã đóng.
-- **Tab Ask AI** — bộ prompt dựng sẵn để hỏi về tài liệu hoặc trang hiện tại, tóm tắt trang, dịch trang sang tiếng Việt và lấy ý chính hoặc điểm thi trọng tâm.
-- **Cầu nối nội dung AI** — inject cầu nối ngữ cảnh tài liệu/trang vào `gemini.google.com`, `chatgpt.com` và `openai.com`.
-- **Tiện ích popup** — chuyển ngôn ngữ Việt/Anh, giao diện sáng/tối, mở cửa sổ rời, cài đặt cá nhân hóa và liên kết nhanh tới Studocu VN, Scribd, SlideShare và 1.1.1.1.
-- **Giao diện đa ngôn ngữ** — dùng `_locales/` kết hợp `translations.js`.
+- Tải tài liệu từ Studocu, Scribd và SlideShare rồi xuất PDF sạch với bố cục in tự động.
+- Mở chế độ xem tích hợp để đọc file tài liệu không còn watermark, quảng cáo, banner premium hay trang bị làm mờ.
+- Mỗi nền tảng có script PDF và unblur riêng: Studocu, Scribd và SlideShare.
+- Sau khi trang reload, background service worker tự inject lại script PDF Studocu để quy trình tải tự động chạy tiếp, kể cả khi popup đã đóng.
+- Tab Ask AI có sẵn các prompt để hỏi về tài liệu hoặc trang hiện tại, tóm tắt trang, dịch sang tiếng Việt, hoặc lấy ý chính và điểm thi trọng tâm.
+- Trên `gemini.google.com`, `chatgpt.com` và `openai.com`, một cầu nối được inject để đưa ngữ cảnh tài liệu hoặc trang vào cuộc chat.
+- Popup có nút chuyển ngôn ngữ Việt/Anh, giao diện sáng/tối, cửa sổ rời, phần cài đặt và liên kết nhanh tới Studocu VN, Scribd, SlideShare và 1.1.1.1.
+- Giao diện đa ngôn ngữ dùng `_locales/` kết hợp `translations.js`.
 
 ## Trang web hỗ trợ
 
@@ -53,9 +54,9 @@ Mã nguồn đã rebuild nằm trong [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/
 
 ## Những gì đã rebuild
 
-- Manifest V3 `2.0.0` sạch với quyền được giới hạn đúng phạm vi: `tabs`, `cookies`, `scripting`, `activeTab`, `storage`, `clipboardWrite` và host permissions chỉ cho các trang tài liệu/AI được hỗ trợ.
-- Các module tách biệt, dễ đọc: background service worker, content script, inject script theo nền tảng, bridge AI, giao diện popup, bản dịch và style trình xem.
-- Cây mã nguồn rebuild đặt trong `BanhMiCamPha_Unzip/`; file nén gốc được giữ bên cạnh tại `BanhMiCamPha.zip`.
+- Tôi rebuild file manifest V3 `2.0.0` với quyền gọn trong phạm vi cần dùng: `tabs`, `cookies`, `scripting`, `activeTab`, `storage`, `clipboardWrite`. Host permissions chỉ mở cho các trang tài liệu và AI được hỗ trợ.
+- Mã nguồn được tách thành các module dễ đọc: background service worker, content script, inject script theo nền tảng, bridge AI, giao diện popup, bản dịch và style trình xem.
+- Cây mã nguồn rebuild nằm trong `BanhMiCamPha_Unzip/`; file nén gốc được giữ bên cạnh tại `BanhMiCamPha.zip`.
 
 ## Cài đặt
 
@@ -67,11 +68,11 @@ Mã nguồn đã rebuild nằm trong [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/
 ## Cách sử dụng
 
 1. Mở một trang tài liệu trên Studocu, Scribd hoặc SlideShare.
-2. Mở popup **PhaStudocu**.
+2. Mở popup PhaStudocu.
 3. Ở tab **Tải Tài Liệu**, bấm **Tải File PDF** để tải hoặc in tài liệu thành PDF sạch.
 4. Bấm **Xem file & Xóa Watermark** để mở chế độ xem đã xóa watermark, quảng cáo và làm mờ.
-5. Chuyển sang tab **Ask AI** để hỏi về tài liệu/trang, tóm tắt, dịch sang tiếng Việt hoặc lấy ý chính.
-6. Mở `gemini.google.com` hoặc `chatgpt.com` để dùng cầu nối ngữ cảnh tài liệu/trang đã được inject.
+5. Chuyển sang tab **Ask AI** để hỏi về tài liệu hoặc trang, tóm tắt, dịch sang tiếng Việt hoặc lấy ý chính.
+6. Mở `gemini.google.com` hoặc `chatgpt.com` để dùng cầu nối ngữ cảnh tài liệu và trang đã được inject.
 
 ## Bản đồ tệp
 
@@ -105,13 +106,13 @@ Mã nguồn đã rebuild nằm trong [`BanhMiCamPha_Unzip/`](BanhMiCamPha_Unzip/
 
 ## Mục đích học tập
 
-Extension rebuild này được công bố **chỉ nhằm mục đích học tập và nghiên cứu**. Đây là tài liệu nghiên cứu về reverse engineering, kiến trúc browser extension, inject script vào trang và tái dựng mã nguồn với sự hỗ trợ của AI. Dự án không nhằm mục đích thương mại hay phân phối lại dịch vụ gốc. Mọi thương hiệu và nội dung gốc thuộc về chủ sở hữu tương ứng.
+Bản rebuild này được công bố chỉ nhằm mục đích học tập và nghiên cứu. Tôi dùng nó để tìm hiểu về reverse engineering, kiến trúc browser extension, kỹ thuật inject script vào trang và cách tái dựng mã nguồn với sự hỗ trợ của AI. Dự án không nhằm mục đích thương mại hay phân phối lại dịch vụ gốc. Mọi thương hiệu và nội dung gốc thuộc về chủ sở hữu tương ứng.
 
 ## Ghi công
 
-- **Rebuild / duy trì:** [npdk1](https://github.com/npdk1) · Discord: `@npdk1`
-- **Showcase:** [@ngocchien5170 trên TikTok](https://www.tiktok.com/@ngocchien5170)
-- **Extension gốc:** PhaStudocu / `BanhMiCamPha` thuộc về tác giả gốc. Repo này giữ bản rebuild để học tập và nghiên cứu.
+- Rebuild và duy trì: [npdk1](https://github.com/npdk1). Discord: `@npdk1`
+- Showcase: [@ngocchien5170 trên TikTok](https://www.tiktok.com/@ngocchien5170)
+- Extension gốc: PhaStudocu / `BanhMiCamPha` thuộc về tác giả gốc. Repo này giữ bản rebuild để học tập và nghiên cứu.
 
 ## Giấy phép
 
