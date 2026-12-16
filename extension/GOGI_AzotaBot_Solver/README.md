@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="GOGIAzotaSolver_Unzip/icons/icon128.png" width="96" height="96" alt="GOGi bot V1 icon" />
+  <img src="GOGIAzotaSolver_Unzip/icons/icon128.png" width="96" height="96" alt="Azota Solver icon" />
 </p>
 
-<h1 align="center">GOGi bot V1</h1>
+<h1 align="center">Azota Solver</h1>
 
 <p align="center">
-  <strong>AI-powered homework and exam solver for Chrome</strong> — rebuilt from the <code>GOGI_AzotaBot_Solver</code> package with license checks removed, direct Gemini API calls, and clean open-source code for educational purposes.
+  <strong>AI-powered Azota and exam solver for Chrome</strong> — rebuilt from the GOGi bot V1 (<code>GOGI_AzotaBot_Solver</code>) package with license checks removed, direct Gemini API calls, and clean open-source code for educational purposes.
 </p>
 
 <p align="center">
@@ -23,13 +23,19 @@
 
 ## Showcase
 
-GOGi bot V1 is showcased from **[@nomeme921 on TikTok](https://www.tiktok.com/@nomeme921)**.
+Azota Solver (originally GOGi bot V1) is showcased from **[@nomeme921 on TikTok](https://www.tiktok.com/@nomeme921)**.
 
 ## Overview
 
-**GOGi bot V1** is a Manifest V3 extension rebuilt from the `GOGI_AzotaBot_Solver` package. It reads the current exam or homework page — or a single snipped question — sends it directly to the Gemini API, and shows answers in an on-page answer HUD with answer markers.
+**Azota Solver** (originally GOGi bot V1) is a Manifest V3 extension rebuilt from the `GOGI_AzotaBot_Solver` package. It reads the current exam or homework page — or a single snipped question — sends it directly to the Gemini API, and shows answers in an on-page answer HUD with answer markers.
 
 The original build required a license key and routed requests through `gogi-bot.com`. This rebuild removes the client-side license checks, the login flow, the `/api/verify-key` and `/api/solve` calls, the `identity` permissions, and the hardcoded API key. The rebuilt source lives in [`GOGIAzotaSolver_Unzip/`](GOGIAzotaSolver_Unzip/manifest.json); the original package archive is kept at [`GOGIAzotaSolver.zip`](GOGIAzotaSolver.zip) for reference.
+
+## Supported websites
+
+- **Azota** — the primary target, with dedicated selectors (`.azota-circle`, `.azota-opts`, Azota answer-button layout).
+- **Other quiz / exam websites** — no fixed domain list is hardcoded. The manifest runs on `<all_urls>` and `content.js` uses a generic DOM scanner: question headings like `Câu 1`, `Bài 1`, `Question 1`; part headings (`Phần I`, `Part I`, ...); common containers (`.question-item`, `.item-question`, `.box-cau-hoi`, `.card-question`, `[data-question-id]`, `.quiz-item`, `.view-question`, `.que`); KaTeX / MathJax; same-origin iframes and open Shadow DOM. Any page using one of these structures can be scanned with `Alt + S`.
+- **Any regular web page** — `Alt + C` snipping captures a screen region, so one question can be solved on any `http(s)` page even when the full-page scanner does not recognize the layout. Internal browser pages such as `chrome://` are not accessible to extensions.
 
 ## Features
 
@@ -62,7 +68,7 @@ The original build required a license key and routed requests through `gogi-bot.
 ## Usage
 
 1. Create a free Gemini API key at <https://aistudio.google.com/apikey>.
-2. Open the **GOGi bot V1** popup and switch to the **Cấu hình & API** tab.
+2. Open the extension popup (still titled **GOGi bot V1** in the UI) and switch to the **Cấu hình & API** tab.
 3. Paste your key into the **API Key** field and click **Lưu**.
 4. Open an exam or homework page.
 5. Press `Alt + S` to solve the whole exam, or `Alt + C` to snip a single question.

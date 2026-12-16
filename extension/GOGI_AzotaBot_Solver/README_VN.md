@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="GOGIAzotaSolver_Unzip/icons/icon128.png" width="96" height="96" alt="Icon GOGi bot V1" />
+  <img src="GOGIAzotaSolver_Unzip/icons/icon128.png" width="96" height="96" alt="Icon Azota Solver" />
 </p>
 
-<h1 align="center">GOGi bot V1</h1>
+<h1 align="center">Azota Solver</h1>
 
 <p align="center">
-  <strong>Trợ lý giải bài tập và đề thi bằng AI cho Chrome</strong> — rebuild từ gói <code>GOGI_AzotaBot_Solver</code>, đã xóa kiểm tra bản quyền, gọi trực tiếp Gemini API và viết lại thành mã nguồn mở sạch vì mục đích học tập.
+  <strong>Trợ lý giải đề Azota và bài tập bằng AI cho Chrome</strong> — rebuild từ gói GOGi bot V1 (<code>GOGI_AzotaBot_Solver</code>), đã xóa kiểm tra bản quyền, gọi trực tiếp Gemini API và viết lại thành mã nguồn mở sạch vì mục đích học tập.
 </p>
 
 <p align="center">
@@ -23,13 +23,19 @@
 
 ## Showcase
 
-GOGi bot V1 được showcase từ **[@nomeme921 trên TikTok](https://www.tiktok.com/@nomeme921)**.
+Azota Solver (tên gốc GOGi bot V1) được showcase từ **[@nomeme921 trên TikTok](https://www.tiktok.com/@nomeme921)**.
 
 ## Tổng quan
 
-**GOGi bot V1** là extension Manifest V3 được rebuild từ gói `GOGI_AzotaBot_Solver`. Extension đọc đề thi hoặc bài tập đang mở — hoặc một câu hỏi được khoanh vùng — gửi trực tiếp tới Gemini API và hiển thị đáp án trong bảng HUD trên trang kèm chấm đánh dấu đáp án đúng.
+**Azota Solver** (tên gốc GOGi bot V1) là extension Manifest V3 được rebuild từ gói `GOGI_AzotaBot_Solver`. Extension đọc đề thi hoặc bài tập đang mở — hoặc một câu hỏi được khoanh vùng — gửi trực tiếp tới Gemini API và hiển thị đáp án trong bảng HUD trên trang kèm chấm đánh dấu đáp án đúng.
 
 Bản gốc yêu cầu license key và gửi request qua `gogi-bot.com`. Bản rebuild này đã xóa kiểm tra bản quyền phía client, luồng đăng nhập, các lời gọi `/api/verify-key` và `/api/solve`, quyền `identity` và API key nhúng sẵn. Mã nguồn rebuild nằm trong [`GOGIAzotaSolver_Unzip/`](GOGIAzotaSolver_Unzip/manifest.json); file nén gốc được giữ tại [`GOGIAzotaSolver.zip`](GOGIAzotaSolver.zip) để tham khảo.
+
+## Trang web hỗ trợ
+
+- **Azota** — mục tiêu chính, có selector riêng (`.azota-circle`, `.azota-opts`, bố cục nút đáp án kiểu Azota).
+- **Các trang quiz / đề thi khác** — mã nguồn không hardcode danh sách domain cố định. Manifest chạy trên `<all_urls>` và `content.js` dùng bộ quét DOM tổng quát: tiêu đề câu hỏi như `Câu 1`, `Bài 1`, `Question 1`; tiêu đề phần (`Phần I`, `Part I`, ...); các container thường gặp (`.question-item`, `.item-question`, `.box-cau-hoi`, `.card-question`, `[data-question-id]`, `.quiz-item`, `.view-question`, `.que`); KaTeX / MathJax; iframe cùng origin và Shadow DOM mở. Trang nào dùng một trong các cấu trúc này đều có thể quét bằng `Alt + S`.
+- **Mọi trang web thông thường** — chụp câu bằng `Alt + C` hoạt động theo vùng màn hình, nên vẫn giải được một câu trên bất kỳ trang `http(s)` nào kể cả khi bộ quét toàn trang không nhận dạng được bố cục. Các trang nội bộ như `chrome://` không cho extension truy cập.
 
 ## Tính năng
 
@@ -62,7 +68,7 @@ Bản gốc yêu cầu license key và gửi request qua `gogi-bot.com`. Bản r
 ## Cách sử dụng
 
 1. Tạo API key Gemini miễn phí tại <https://aistudio.google.com/apikey>.
-2. Mở popup **GOGi bot V1** và chuyển sang tab **Cấu hình & API**.
+2. Mở popup extension (giao diện vẫn ghi **GOGi bot V1**) và chuyển sang tab **Cấu hình & API**.
 3. Dán key vào ô **API Key** rồi bấm **Lưu**.
 4. Mở trang đề thi hoặc bài tập.
 5. Bấm `Alt + S` để giải toàn bộ đề, hoặc `Alt + C` để chụp một câu hỏi.
