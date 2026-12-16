@@ -5,18 +5,20 @@ Các extension trong thư mục `extension/` được cài thủ công bằng De
 ## Yêu cầu
 
 - Trình duyệt nhân Chromium bản mới, hỗ trợ Manifest V3: Chrome, Edge, Cốc Cốc, Brave hoặc Chromium.
-- Repo đã được tải về máy:
-  - Tải ZIP: vào repo, bấm **Code** rồi chọn **Download ZIP**, sau đó giải nén.
-  - Hoặc dùng git:
-
-    ```bash
-    git clone https://github.com/npdk1/CrackedGoodTool.git
-    ```
+- Chỉ cần tải file `.zip` của tool muốn cài. Không cần dùng git hay clone gì cả.
 
 ## Các bước cài đặt
 
-1. Mở thư mục `extension/` trong repo vừa giải nén.
-2. Mở trình duyệt và nhập địa chỉ quản lý extension:
+1. Chọn tool và vào đúng thư mục của nó trên GitHub:
+
+   | Tool | Thư mục | File cần tải |
+   | :--- | :--- | :--- |
+   | **BanhMiCamPha Studocu Scribd SlideShare Downloader** | [`extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/`](BanhMiCamPha_StudocuScribdSlideShareDownloader/) | `BanhMiCamPha.zip` |
+   | **Azota Solver** (GOGi bot V1) | [`extension/GOGI_AzotaBot_Solver/`](GOGI_AzotaBot_Solver/) | `GOGIAzotaSolver.zip` |
+
+2. Bấm vào file `.zip` rồi bấm **Download raw file** (nút tải xuống ở góc trên bên phải) để tải về máy.
+3. Giải nén file `.zip` ra một thư mục riêng, bằng cách chuột phải vào file rồi chọn **Extract All...** (Extract to folder). Mở thư mục vừa giải nén ra, bạn phải thấy file `manifest.json` nằm trực tiếp bên trong.
+4. Mở trình duyệt và nhập địa chỉ quản lý extension:
 
    | Trình duyệt | Địa chỉ |
    | :--- | :--- |
@@ -25,19 +27,12 @@ Các extension trong thư mục `extension/` được cài thủ công bằng De
    | Cốc Cốc | `coccoc://extensions` |
    | Brave | `brave://extensions` |
 
-3. Bật công tắc **Developer mode** (Chế độ nhà phát triển) ở góc trên bên phải.
-4. Bấm **Load unpacked** (Tải tiện ích đã giải nén).
-5. Chọn thư mục nguồn tương ứng trong bảng dưới. Thư mục được chọn phải chứa trực tiếp file `manifest.json`:
+5. Bật công tắc **Developer mode** (Chế độ nhà phát triển) ở góc trên bên phải.
+6. Bấm **Load unpacked** (Tải tiện ích đã giải nén) rồi chọn thư mục vừa giải nén ở bước 3.
+7. Bấm biểu tượng mảnh ghép (Extensions) trên thanh công cụ rồi ghim extension để mở popup cho nhanh.
+8. Tải lại tab đang dùng (hoặc nhấn `F5`) để content script hoạt động.
 
-   | Tool | Thư mục cần chọn |
-   | :--- | :--- |
-   | **BanhMiCamPha Studocu Scribd SlideShare Downloader** | `extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/BanhMiCamPha_Unzip/` |
-   | **Azota Solver** (GOGi bot V1) | `extension/GOGI_AzotaBot_Solver/GOGIAzotaSolver_Unzip/` |
-
-6. Bấm biểu tượng mảnh ghép (Extensions) trên thanh công cụ rồi ghim extension để mở popup cho nhanh.
-7. Tải lại tab đang dùng (hoặc nhấn `F5`) để content script hoạt động.
-
-> Lưu ý: Không chọn file `.zip` và không chọn thư mục cha bên ngoài. Nếu giải nén bị lồng thư mục (ví dụ `CrackedGoodTool-main/CrackedGoodTool-main/...`), hãy mở đúng thư mục chứa `manifest.json`.
+> Lưu ý: Không chọn file `.zip` và không chọn thư mục cha bên ngoài. Nếu giải nén bị lồng thư mục (ví dụ `BanhMiCamPha/BanhMiCamPha/manifest.json`), hãy mở dần vào trong rồi chọn đúng thư mục chứa trực tiếp `manifest.json`.
 
 ## Cấu hình sau khi cài
 
@@ -55,7 +50,7 @@ Khi làm bài, dùng phím tắt: `Alt + S` giải cả đề, `Alt + C` chụp 
 
 ## Cập nhật và gỡ cài đặt
 
-- Cập nhật: chạy `git pull` (hoặc tải lại ZIP mới), sau đó vào trang quản lý extension và bấm **Reload** (mũi tên xoay) trên từng extension.
+- Cập nhật: tải lại file `.zip` mới, giải nén và ghi đè vào thư mục extension cũ (hoặc chọn thư mục giải nén mới), sau đó vào trang quản lý extension và bấm **Reload** (mũi tên xoay) trên extension đó.
 - Gỡ cài đặt: vào trang quản lý extension rồi bấm **Remove** trên extension cần xóa.
 
 ## Xử lý sự cố
