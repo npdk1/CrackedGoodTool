@@ -1,63 +1,73 @@
-# Hướng dẫn cài đặt extension
+# Extension installation guide
 
-Các extension trong thư mục `extension/` được cài thủ công bằng Developer mode (Chế độ nhà phát triển). Bạn không cần cài từ Chrome Web Store và không cần license key.
+All extensions in the `extension/` folder are installed manually through Developer mode. You do not need the Chrome Web Store and you do not need a license key.
 
-## Yêu cầu
+## Requirements
 
-- Trình duyệt nhân Chromium bản mới, hỗ trợ Manifest V3: Chrome, Edge, Cốc Cốc, Brave hoặc Chromium.
-- Chỉ cần tải file `.zip` của tool muốn cài. Không cần dùng git hay clone gì cả.
+- A recent Chromium-based browser with Manifest V3 support: Chrome, Edge, Cốc Cốc, Brave or Chromium.
+- You only need to download the tool's `.zip` file. No git, no cloning.
 
-## Các bước cài đặt
+## Installation steps
 
-1. Chọn tool và vào đúng thư mục của nó trên GitHub:
+1. Pick a tool and open its folder on GitHub:
 
-   | Tool | Thư mục | File cần tải |
+   | Tool | Folder | File to download |
    | :--- | :--- | :--- |
    | **BanhMiCamPha Studocu Scribd SlideShare Downloader** | [`extension/BanhMiCamPha_StudocuScribdSlideShareDownloader/`](BanhMiCamPha_StudocuScribdSlideShareDownloader/) | `BanhMiCamPha.zip` |
    | **Azota Solver** (GOGi bot V1) | [`extension/GOGI_AzotaBot_Solver/`](GOGI_AzotaBot_Solver/) | `GOGIAzotaSolver.zip` |
+   | **OLM Answer Indicator** | [`extension/OLM_AnswerIndicator/`](OLM_AnswerIndicator/) | `OLMAnswerIndicator.zip` |
 
-2. Bấm vào file `.zip` rồi bấm **Download raw file** (nút tải xuống ở góc trên bên phải) để tải về máy.
-3. Giải nén file `.zip` ra một thư mục riêng, bằng cách chuột phải vào file rồi chọn **Extract All...** (Extract to folder). Mở thư mục vừa giải nén ra, bạn phải thấy file `manifest.json` nằm trực tiếp bên trong.
-4. Mở trình duyệt và nhập địa chỉ quản lý extension:
+2. Click the `.zip` file and then **Download raw file** (the download button at the top right) to save it.
+3. Extract the `.zip` into its own folder (right-click the file, **Extract All...** / Extract to folder). Open the extracted folder — it must contain `manifest.json` directly inside.
+4. Open your browser's extension manager:
 
-   | Trình duyệt | Địa chỉ |
+   | Browser | Address |
    | :--- | :--- |
    | Chrome | `chrome://extensions` |
    | Edge | `edge://extensions` |
    | Cốc Cốc | `coccoc://extensions` |
    | Brave | `brave://extensions` |
 
-5. Bật công tắc **Developer mode** (Chế độ nhà phát triển) ở góc trên bên phải.
-6. Bấm **Load unpacked** (Tải tiện ích đã giải nén) rồi chọn thư mục vừa giải nén ở bước 3.
-7. Bấm biểu tượng mảnh ghép (Extensions) trên thanh công cụ rồi ghim extension để mở popup cho nhanh.
-8. Tải lại tab đang dùng (hoặc nhấn `F5`) để content script hoạt động.
+5. Turn on **Developer mode** (top right corner).
+6. Click **Load unpacked** and select the folder you extracted in step 3.
+7. Click the puzzle-piece icon (Extensions) on the toolbar and pin the extension for quick access to its popup.
+8. Reload the tab you are working in (or press `F5`) so the content script starts running.
 
-> Lưu ý: Không chọn file `.zip` và không chọn thư mục cha bên ngoài. Nếu giải nén bị lồng thư mục (ví dụ `BanhMiCamPha/BanhMiCamPha/manifest.json`), hãy mở dần vào trong rồi chọn đúng thư mục chứa trực tiếp `manifest.json`.
+> Note: Do not select the `.zip` file itself and do not select the parent folder. If the extraction nested a folder (for example `BanhMiCamPha/BanhMiCamPha/manifest.json`), open folders until you reach the one that directly contains `manifest.json` and select that one.
 
-## Cấu hình sau khi cài
+## Configuration after install
 
 ### BanhMiCamPha Studocu Scribd SlideShare Downloader
 
-Không cần cấu hình thêm. Mở trang tài liệu trên Studocu, Scribd hoặc SlideShare rồi mở popup để tải PDF hoặc dùng các nút trong popup.
+No extra configuration. Open a document page on Studocu, Scribd or SlideShare and open the popup to download a PDF or use the popup buttons.
 
 ### Azota Solver
 
-Extension không kèm API key. Bạn cần tự tạo key miễn phí tại <https://aistudio.google.com/apikey>.
+The extension does not bundle an API key. Create your own free key at <https://aistudio.google.com/apikey>.
 
-Mở popup extension (giao diện vẫn ghi **GOGi bot V1**), chuyển sang tab **Cấu hình & API**, dán key vào ô **API Key** rồi bấm **Lưu**.
+Open the extension popup (the UI still says **GOGi bot V1**), switch to the **Cấu hình & API** tab, paste the key into the **API Key** field and click **Lưu**.
 
-Khi làm bài, dùng phím tắt: `Alt + S` giải cả đề, `Alt + C` chụp một câu, `Alt + E` bật/tắt đánh dấu đáp án, `Alt + H` bật/tắt HUD, `Esc` đóng HUD hoặc hủy chụp.
+While solving, use the hotkeys: `Alt + S` solves the whole exam, `Alt + C` snips one question, `Alt + E` toggles answer markers, `Alt + H` toggles the HUD, `Esc` closes the HUD or cancels a snip.
 
-## Cập nhật và gỡ cài đặt
+### OLM Answer Indicator
 
-- Cập nhật: tải lại file `.zip` mới, giải nén và ghi đè vào thư mục extension cũ (hoặc chọn thư mục giải nén mới), sau đó vào trang quản lý extension và bấm **Reload** (mũi tên xoay) trên extension đó.
-- Gỡ cài đặt: vào trang quản lý extension rồi bấm **Remove** trên extension cần xóa.
+No license key and no login. The extension is licensed locally forever and is ready as soon as it is loaded.
 
-## Xử lý sự cố
+The answer logic runs on a solve server of your own. Open the popup, find the **Máy chủ giải bài** (solve server) field and paste your server URL (for example `https://may-chu-cua-ban.example`). Without a server the stealth shield and the **⚡ Tự làm** pill still work, but no answer dots are shown.
 
-- Không thấy nút **Load unpacked**: kiểm tra xem đã bật **Developer mode** chưa.
-- Báo lỗi khi tải extension: kiểm tra thư mục được chọn có chứa trực tiếp `manifest.json` hay không.
-- Extension không chạy trên trang đang mở: nhấn `F5` để tải lại trang. Extension không chạy được trên các trang nội bộ như `chrome://`.
-- Azota Solver báo lỗi mạng hoặc lỗi key: kiểm tra key đã lưu đúng chưa, còn quota không và `generativelanguage.googleapis.com` có bị chặn không.
+Hotkeys on the page: `Alt + X` / `F9` toggles stealth (boss key), `Alt + S` toggles the extension on/off, `Esc` or `Alt + Q` stops auto-solve.
 
-[← Về danh sách tool](../README_VN.md) · [English README](../README.md)
+## Update and uninstall
+
+- Update: download the new `.zip`, extract it and overwrite the old extension folder (or pick the new extracted folder), then open the extension manager and click **Reload** (the circular arrow) on the extension.
+- Uninstall: open the extension manager and click **Remove** on the extension.
+
+## Troubleshooting
+
+- **No Load unpacked button**: check that **Developer mode** is turned on.
+- **Error loading the extension**: make sure the selected folder directly contains `manifest.json`.
+- **Extension does not run on the open page**: press `F5` to reload. Extensions cannot run on internal pages such as `chrome://`.
+- **Azota Solver reports a network or key error**: check that the key was saved, that it still has quota, and that `generativelanguage.googleapis.com` is not blocked.
+- **OLM Answer Indicator shows no answer dots**: check the `serverUrl` field in the popup and make sure your solve server is reachable over HTTPS.
+
+[← Back to tool list](../README.md) · [Tiếng Việt](README_VN.md)

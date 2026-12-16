@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>OLM Answer Indicator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { width: 330px; padding: 16px; background: #0f172a; color: #f8fafc; }
+    .header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #1e293b; }
+    .logo-dot { width: 14px; height: 14px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; }
+    .title { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+    .subtitle { font-size: 10px; color: #94a3b8; }
+    .card { background: #1e293b; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .card-label { font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .account-info { display: flex; flex-direction: column; gap: 6px; }
+    .info-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+    .info-key { color: #94a3b8; }
+    .info-val { font-weight: 600; color: #e2e8f0; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 600; }
+    .status-badge.active { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .status-badge.inactive { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .auto-note { font-size: 10px; color: #38bdf8; line-height: 1.4; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #334155; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .setting-label { font-size: 12px; color: #cbd5e1; }
+    select { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; padding: 4px 6px; font-size: 11px; }
+    .switch { position: relative; width: 36px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #334155; transition: 0.2s; border-radius: 20px; }
+    .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background: white; transition: 0.2s; border-radius: 50%; }
+    input:checked + .slider { background: #10b981; }
+    input:checked + .slider:before { transform: translateX(16px); }
+    kbd {
+      background: #090d16;
+      border: 1px solid #475569;
+      border-bottom: 2px solid #334155;
+      color: #38bdf8;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .hotkey-list { display: flex; flex-direction: column; gap: 8px; }
+    .hotkey-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+    }
+    .hotkey-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .hotkey-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .hotkey-keys {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .hotkey-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .hotkey-desc {
+      font-size: 10px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .footer-note { font-size: 9px; color: #64748b; text-align: center; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-dot"></div>
+    <div>
+      <div class="title">OLM Answer Indicator</div>
+      <div class="subtitle">v2.5.19 FREE — Bản miễn phí mã nguồn mở (OLM, eNetStudy &amp; QLMS)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">👤 Tài khoản OLM / QLMS</div>
+    <div class="account-info">
+      <div class="info-row">
+        <span class="info-key">Tài khoản:</span>
+        <span class="info-val" id="dispUsername">Đang kiểm tra...</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Họ và tên:</span>
+        <span class="info-val" id="dispName">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Bản quyền:</span>
+        <span id="dispStatus" class="status-badge inactive">Chờ mở OLM / QLMS</span>
+      </div>
+      <div class="info-row" id="rowExpiry" style="display:none;">
+        <span class="info-key">Hạn dùng:</span>
+        <span class="info-val" id="dispExpiry">—</span>
+      </div>
+    </div>
+    <div class="auto-note">
+      ⚡ Tự động nhận diện tài khoản khi mở olm.vn hoặc hocsinh.qlms.vn — Không cần nhập key!
+    </div>
+    <button id="btnRefresh" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:7px 12px;font-size:11px;font-weight:600;cursor:pointer;margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;transition:0.2s;">
+      <span id="btnRefreshText">⟳ Đồng bộ & Làm mới tài khoản</span>
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-label">⚙️ Hiển thị</div>
+    <div class="setting-row">
+      <span class="setting-label">Bật chấm xanh</span>
+      <label class="switch"><input type="checkbox" id="toggleEnabled"><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Hiệu ứng nhấp nháy</span>
+      <label class="switch"><input type="checkbox" id="togglePulse"><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Kích thước</span>
+      <select id="selectSize">
+        <option value="6px">Nhỏ</option>
+        <option value="8px" selected>Vừa</option>
+        <option value="10px">Lớn</option>
+        <option value="12px">To</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Màu chấm</span>
+      <select id="selectColor">
+        <option value="#10b981" selected>Xanh lá</option>
+        <option value="#3b82f6">Xanh dương</option>
+        <option value="#f59e0b">Cam</option>
+        <option value="#ec4899">Hồng</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">🛡️ Khiên Bảo Vệ Thi Cử</div>
+    <div class="setting-row">
+      <span class="setting-label">Chống soi thoát Tab / Fullscreen</span>
+      <label class="switch"><input type="checkbox" id="toggleAntiTab" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row" style="margin-bottom:0;">
+      <span class="setting-label">Mở khóa Copy, Bôi đen &amp; Chuột phải</span>
+      <label class="switch"><input type="checkbox" id="toggleAntiCopy" checked><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 10px;">
+    <div class="card-label">⌨️ Bảng Phím Tắt Nhanh (Hotkeys PC)</div>
+    <div class="hotkey-list">
+      <!-- 1. Ẩn / Hiện Tàng Hình -->
+      <div class="hotkey-item">
+        <div class="hotkey-header">
+          <span class="hotkey-name" style="color: #38bdf8;">Ẩn / Hiện Tàng Hình (Boss Key)</span>
+          <div class="hotkey-keys">
+            <kbd>Alt</kbd>+<kbd>X</kbd> <span style="color:#64748b;font-size:10px;">hoặc</span> <kbd>F9</kbd>
+          </div>
+        </div>
+        <div class="hotkey-desc">
+          Ẩn sạch 100% mọi dấu vết (chấm đáp án xanh, viền chọn, badge Đúng/Sai và thanh công cụ) trong tích tắc khi có giám thị hoặc thầy cô đi qua. Bấm lại để hiện lại.
+        </div>
+      </div>
+
+      <!-- 2. Dừng Tự Động Làm Bài -->
+      <div class="hotkey-item">
+        <div class="hotkey-header">
+          <span class="hotkey-name" style="color: #ef4444;">Dừng Khẩn Cấp Tự Làm Bài</span>
+          <div class="hotkey-keys">
+            <kbd>Esc</kbd> <span style="color:#64748b;font-size:10px;">/</span> <kbd>Alt</kbd>+<kbd>Q</kbd>
+          </div>
+        </div>
+        <div class="hotkey-desc">
+          Dừng ngay lập tức quá trình tự động làm bài hoặc đồng hồ đếm ngược nộp bài, đồng thời chuyển tiện ích về chế độ ẩn an toàn.
+        </div>
+      </div>
+
+      <!-- 3. Tổ Hợp 3 Phím Phụ Trợ -->
+      <div class="hotkey-item">
+        <div class="hotkey-header">
+          <span class="hotkey-name" style="color: #10b981;">Tổ Hợp 3 Phím Trợ Năng</span>
+          <div class="hotkey-keys">
+            <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>
+          </div>
+        </div>
+        <div class="hotkey-desc">
+          Chức năng tương đương Alt+X / F9, tiện lợi cho các bạn quen dùng tổ hợp 3 phím Ctrl+Shift để thao tác tay trái.
+        </div>
+      </div>
+
+      <!-- 4. Bật / Tắt Tiện Ích -->
+      <div class="hotkey-item">
+        <div class="hotkey-header">
+          <span class="hotkey-name" style="color: #f59e0b;">Bật / Tắt Toàn Bộ Tiện Ích</span>
+          <div class="hotkey-keys">
+            <kbd>Alt</kbd>+<kbd>S</kbd>
+          </div>
+        </div>
+        <div class="hotkey-desc">
+          Bật hoặc tạm dừng hoạt động của tiện ích trực tiếp trên trang làm bài mà không cần mở popup cài đặt.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">🖥️ Máy chủ giải bài (tùy chọn)</div>
+    <input id="inputServerUrl" type="text" placeholder="https://may-chu-cua-ban.example" style="width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;border-radius:8px;color:#f1f5f9;font-size:11px;padding:7px 8px;">
+    <div style="font-size:10px;color:#94a3b8;line-height:1.4;margin-top:6px;">Bản miễn phí không có máy chủ giải bài. Nhập địa chỉ máy chủ riêng của bạn (xem <b>server-reference/</b> trong mã nguồn) nếu muốn dùng tính năng gợi ý đáp án.</div>
+  </div>
+
+  <div class="footer-note">
+    ⚡ <b>Alt + X</b> hoặc <b>F9</b>: Tàng hình tức thì chống giám thị soi.<br>
+    🛑 <b>Esc</b> hoặc <b>Alt + Q</b>: Dừng khẩn cấp tự động làm bài.<br>
+    Bản miễn phí mã nguồn mở — không cần kích hoạt bản quyền.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
